@@ -3,107 +3,408 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>muslim Life</title>
+  <title>มุสลิมไลฟ์ | Muslim Life</title>
+  <meta name="description" content="มุสลิมไลฟ์ เว็บไซต์ให้ความรู้และเครื่องมือสำหรับชาวมุสลิมในชีวิตประจำวัน">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>☪️</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <div class="top-pattern"></div>
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark">✦</span>
-        <span class="brand-name">muslim <em>Life</em></span>
-      </div>
-      <nav class="nav">
-        <a href="#about">เกี่ยวกับ</a>
-        <a href="#lifestyle">วิถีชีวิต</a>
-        <a href="#values">คุณค่า</a>
-      </nav>
-    </header>
 
-    <main>
-      <section class="hero">
-        <span class="float-accent accent-left">☾</span>
-        <span class="float-accent accent-right">✦</span>
-        <div class="ornament ornament-top">☾</div>
-        <p class="eyebrow">วิถีแห่งสันติ · ทุกวัน</p>
-        <h1>ใช้ชีวิตอย่างงดงาม<br><span>ในทุกช่วงเวลา</span></h1>
-        <p class="lead">แรงบันดาลใจเล็ก ๆ สำหรับทุกวัน ที่เตือนใจให้เราเดินบนทางแห่งความดี ด้วยความสงบ และความกรุณา</p>
-        <a class="cta" href="#lifestyle">สำรวจวิถีชีวิต <span>→</span></a>
-        <div class="ornament ornament-bottom">✧ ✦ ✧</div>
-      </section>
-
-      <div class="divider"><span>✦</span></div>
-
-      <section class="prayer" id="prayer">
-        <div class="prayer-inner">
-          <p class="eyebrow">เวลาละหมาด</p>
-          <h2>เลือกเวลาตามประเทศของคุณ</h2>
-          <label class="select-wrap">
-            <span>ประเทศ</span>
-            <select id="country-select"></select>
-          </label>
-          <div class="prayer-times" id="prayer-times"></div>
-        </div>
-      </section>
-
-      <div class="divider"><span>✦</span></div>
-
-      <section class="calendar" id="calendar">
-        <div class="calendar-inner">
-          <p class="eyebrow">ปฏิทินอิสลาม</p>
-          <h2>วันนี้ตามปฏิทินฮิจเราะห์</h2>
-          <div class="hijri-date">
-            <span class="hijri-day" id="hijri-day"></span>
-            <div class="hijri-detail">
-              <span class="hijri-month" id="hijri-month"></span>
-              <span class="hijri-year" id="hijri-year"></span>
-            </div>
-          </div>
-          <p class="gregorian" id="gregorian"></p>
-          <button class="cal-toggle" id="cal-toggle" type="button">ดูปฏิทินทั้งเดือน ▾</button>
-          <div class="month-panel" id="month-panel" hidden>
-            <div class="month-head">
-              <button type="button" id="prev-month" aria-label="เดือนก่อน">‹</button>
-              <span id="calendar-title"></span>
-              <button type="button" id="next-month" aria-label="เดือนถัดไป">›</button>
-            </div>
-            <div class="weekdays">
-              <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
-            </div>
-            <div class="calendar-grid" id="calendar-grid"></div>
-          </div>
-        </div>
-      </section>
-
-      <div class="divider"><span>✦</span></div>
-
-      <section class="cards" id="about">
-        <article class="card">
-          <div class="card-icon">☪</div>
-          <h2>ศรัทธา</h2>
-          <p>จุดยึดเหนี่ยวที่ทำให้ทุกก้าวมีความหมาย เริ่มต้นวันด้วยเจตนาที่ดีและจบด้วยความขอบคุณ</p>
-        </article>
-        <article class="card" id="lifestyle">
-          <div class="card-icon">✦</div>
-          <h2>วิถีชีวิต</h2>
-          <p>ความเรียบง่ายที่เปี่ยมคุณค่า ทั้งในเรื่องอาหาร การแต่งกาย และการใช้เวลากับคนที่รัก</p>
-        </article>
-        <article class="card" id="values">
-          <div class="card-icon">☾</div>
-          <h2>คุณค่า</h2>
-          <p>ความซื่อสัตย์ ความเมตตา และการให้ ที่หล่อหลอมให้ชีวิตสงบและมั่นคงแท้จริง</p>
-        </article>
-      </section>
-    </main>
-
-    <footer class="quote">
-      <span class="quote-mark">❝</span>
-      <p>“จงทำความดีแม้จะเล็กน้อย เพราะความดีเล็ก ๆ ย่อมมีค่าในสายตาของพระผู้สร้าง”</p>
-      <span class="quote-source">— คติสอนใจประจำวัน</span>
-    </footer>
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">
+      <svg class="brand-logo" viewBox="0 0 34 34" aria-hidden="true">
+        <defs>
+          <mask id="logo-mask">
+            <rect width="34" height="34" fill="black"/>
+            <circle cx="17" cy="17" r="13" fill="white"/>
+            <circle cx="22.5" cy="13.5" r="10.5" fill="black"/>
+          </mask>
+        </defs>
+        <circle cx="17" cy="17" r="13" fill="#E8C66F" mask="url(#logo-mask)"/>
+        <path d="M23 8.5 L24.8 12.2 L28.5 14 L24.8 15.8 L23 19.5 L21.2 15.8 L17.5 14 L21.2 12.2 Z" fill="#E8C66F"/>
+      </svg>
+      <span class="brand-name">มุสลิมไลฟ์</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">หน้าแรก</a>
+      <a href="#prayer">เวลาละหมาด</a>
+      <a href="#quran">อัลกุรอาน</a>
+      <a href="#dua">บทดุอาร์</a>
+      <a href="#routine">กิจวัตร</a>
+      <a href="#halal">อาหารฮาลาล</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
+</header>
 
-  <script src="script.js"></script>
+<main>
+
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-text reveal">
+        <p class="hero-eyebrow">ยินดีต้อนรับสู่มุสลิมไลฟ์</p>
+        <h1>ใช้ชีวิตอย่างมีคุณค่า<br>ตามวิถีแห่งอิสลาม</h1>
+        <p class="hero-desc">พื้นที่แห่งการเรียนรู้ รวบรวมความรู้และเครื่องมือสำหรับพี่น้องมุสลิมในชีวิตประจำวัน</p>
+        <a class="btn btn-gold" href="#prayer">ดูเวลาละหมาด ↓</a>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <span class="moon-ring"></span>
+        <span class="moon-ring-2"></span>
+        <svg class="hero-moon" viewBox="0 0 220 220">
+          <defs>
+            <mask id="moon-mask">
+              <rect width="220" height="220" fill="black"/>
+              <circle cx="110" cy="110" r="78" fill="white"/>
+              <circle cx="142" cy="88" r="66" fill="black"/>
+            </mask>
+          </defs>
+          <circle cx="110" cy="110" r="78" fill="#E8C66F" mask="url(#moon-mask)"/>
+          <path d="M150 76 L156 92 L172 98 L156 104 L150 120 L144 104 L128 98 L144 92 Z" fill="#E8C66F"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="greeting-sec">
+    <div class="container">
+      <div class="greeting-card reveal">
+        <p class="greeting-arabic arabic" lang="ar" dir="rtl">السلام عليكم ورحمة الله وبركاته</p>
+        <p class="greeting-thai">อัสสลามุอะลัยกุม</p>
+        <p class="greeting-meaning">ขอความสันติสุขจงมีแด่ทุกท่าน</p>
+        <div class="ornament"><span></span>✦<span></span></div>
+        <p class="greeting-date" id="today-date"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prayer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-icon">🕌</span>
+        <h2>เวลาละหมาด 5 เวลา</h2>
+        <p>ตรวจสอบและปรับเวลาตามพื้นที่ของคุณ</p>
+      </div>
+      <div class="prayer-grid reveal" id="prayer-grid"></div>
+      <p class="prayer-note">หมายเหตุ: เวลาข้างต้นเป็นข้อมูลตัวอย่าง ขั้นถัดไปจะเชื่อมต่อ API คำนวณเวลาละหมาดจริงตามตำแหน่งของคุณ</p>
+    </div>
+  </section>
+
+  <section class="section" id="quran">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-icon">📖</span>
+        <h2>อัลกุรอาน</h2>
+        <p>อ่านและเรียนรู้คำสอนจากอัลกุรอาน</p>
+      </div>
+      <div class="quran-card reveal">
+        <p class="quran-arabic arabic" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+        <p class="quran-translation">"ด้วยพระนามของอัลลอฮ์ ผู้ทรงกรุณาปรานี ผู้ทรงเมตตาเสมอ"</p>
+        <p class="quran-desc">บะสมาละฮ์ คือการเริ่มต้นกิจการทุกอย่างด้วยพระนามของอัลลอฮ์ เพื่อให้ทุกการกระทำในชีวิตประจำวันมีความตั้งใจดีและเป็นสิริมงคล</p>
+        <a class="btn btn-gold" href="https://quran.com/" target="_blank" rel="noopener">อ่านอัลกุรอานเพิ่มเติม</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dua">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-icon">🤲</span>
+        <h2>บทดุอาร์ประจำวัน</h2>
+        <p>บทดูอาที่สามารถนำไปใช้ได้ในชีวิตประจำวัน</p>
+      </div>
+      <div class="dua-grid">
+        <article class="dua-card reveal">
+          <h3>ดูอาก่อนรับประทานอาหาร</h3>
+          <p class="dua-arabic arabic" lang="ar" dir="rtl">بسم الله</p>
+          <p class="dua-translit">บิสมิลลาฮ์</p>
+          <p class="dua-meaning">ด้วยพระนามของอัลลอฮ์ กล่าวก่อนรับประทานอาหาร เพื่อขอพรและขอบคุณต่อพระองค์</p>
+          <button class="btn btn-outline-gold" type="button" data-copy="بسم الله">คัดลอกบทดุอาร์</button>
+        </article>
+        <article class="dua-card reveal">
+          <h3>ดูอาเมื่อเริ่มต้นสิ่งดี ๆ</h3>
+          <p class="dua-arabic arabic" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</p>
+          <p class="dua-translit">รับบิ ซิดนี อิลมา</p>
+          <p class="dua-meaning">โอ้พระผู้อภิบัลของข้าพเจ้า โปรดทรงเพิ่มความรู้แก่ข้าพเจ้า (อัลกุรอาน 20:114)</p>
+          <button class="btn btn-outline-gold" type="button" data-copy="رَبِّ زِدْنِي عِلْمًا">คัดลอกบทดุอาร์</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="routine">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-icon">✅</span>
+        <h2>กิจวัตรประจำวันของฉัน</h2>
+        <p>เริ่มต้นวันใหม่ด้วยการทำสิ่งดี ๆ สะสมความดีในทุกวัน</p>
+      </div>
+
+      <div class="streak-card reveal" id="streak-card">
+        <div class="streak-main">
+          <div class="flame-wrap ember" id="streak-flame" aria-hidden="true">
+            <div class="flame-glow"></div>
+            <div class="flame-holder">
+              <div class="flame-layer flame-outer"></div>
+              <div class="flame-layer flame-mid"></div>
+              <div class="flame-layer flame-inner"></div>
+            </div>
+            <span class="spark spark-1"></span>
+            <span class="spark spark-2"></span>
+            <span class="spark spark-3"></span>
+          </div>
+          <div class="streak-info">
+            <span class="streak-number"><span id="streak-count">0</span><span class="streak-unit">วัน</span></span>
+            <span class="streak-level" id="streak-level-title">ยังไม่จุดไฟ</span>
+            <p class="streak-message" id="streak-message">ไฟกำลังรอถูกจุด</p>
+            <p class="streak-sub" id="streak-sub">ทำกิจวัตรอย่างน้อย 1 รายการแล้วติ๊กเช็ก ไฟจะลุกขึ้นเองเลย</p>
+            <button class="btn btn-gold" id="streak-btn" type="button">เติมไฟวันนี้ 🔥</button>
+            <p class="streak-nudge" id="streak-nudge"></p>
+            <div class="streak-congrats" id="streak-congrats" hidden></div>
+            <p class="streak-next" id="streak-next"></p>
+          </div>
+        </div>
+        <div class="streak-side">
+          <div class="streak-status-box">
+            <h4>สถานะการรักษาไฟ</h4>
+            <p class="streak-today" id="streak-today-status"></p>
+            <p class="streak-meta-line" id="streak-last-fill"></p>
+            <p class="streak-meta-line" id="streak-start-line"></p>
+          </div>
+          <div class="streak-stats-row">
+            <div class="streak-stat">
+              <span class="streak-stat-num" id="streak-best">0</span>
+              <span class="streak-stat-label">สถิติสูงสุด (วัน)</span>
+            </div>
+            <div class="streak-stat">
+              <span class="streak-stat-num" id="streak-total">0</span>
+              <span class="streak-stat-label">เติมไฟทั้งหมด (วัน)</span>
+            </div>
+          </div>
+          <div class="streak-cal-box">
+            <h4 id="streak-cal-title">ปฏิทินเติมไฟ</h4>
+            <div class="streak-cal" id="streak-calendar"></div>
+          </div>
+        </div>
+        <div class="level-track" id="level-track"></div>
+      </div>
+
+      <div class="routine-board reveal">
+        <div class="api-error" id="api-error" hidden></div>
+        <div class="board-top">
+          <div class="date-nav">
+            <button class="date-btn" id="prev-day" type="button" aria-label="ดูวันก่อนหน้า">‹</button>
+            <div class="date-display">
+              <span id="routine-date"></span>
+              <span class="date-today-tag" id="today-tag">วันนี้</span>
+            </div>
+            <button class="date-btn" id="next-day" type="button" aria-label="ดูวันถัดไป">›</button>
+            <button class="btn btn-outline-gold btn-sm" id="goto-today" type="button">วันนี้</button>
+          </div>
+          <button class="btn btn-gold" id="open-add" type="button">+ เพิ่มกิจวัตร</button>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-text">
+            <span id="progress-count"></span>
+            <span class="progress-percent" id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="celebrate" id="celebrate" hidden>
+            <span class="sparkle">✨</span>
+            <span>มาชาอัลลอฮ์! คุณทำกิจวัตรครบทุกอย่างแล้ว</span>
+            <span class="sparkle">🎉</span>
+          </div>
+        </div>
+
+        <ul class="routine-list" id="routine-list"></ul>
+        <p class="routine-empty" id="routine-empty" hidden>ยังไม่มีกิจวัตรสำหรับวันนี้ กดปุ่ม “+ เพิ่มกิจวัตร” เพื่อเริ่มต้นสะสมความดี</p>
+      </div>
+
+      <div class="stat-wrap reveal">
+        <h3 class="stat-heading">สรุปสถิติของวันที่เลือก <span id="stat-date-label"></span></h3>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-total">0</span>
+            <span class="stat-label">กิจวัตรทั้งหมด</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num gold" id="stat-done">0</span>
+            <span class="stat-label">ทำสำเร็จแล้ว</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-todo">0</span>
+            <span class="stat-label">ยังไม่ได้ทำ</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num gold" id="stat-percent">0%</span>
+            <span class="stat-label">เปอร์เซ็นต์ความสำเร็จ</span>
+          </div>
+        </div>
+        <div class="history-grid">
+          <div class="cal-card">
+            <h3>สถิติย้อนหลัง 7 วัน</h3>
+            <div class="week-chart" id="week-chart"></div>
+          </div>
+          <div class="cal-card perfect-card">
+            <h3>วันที่ทำครบทุกกิจวัตร</h3>
+            <span class="perfect-num" id="perfect-days">0 วัน</span>
+            <p class="perfect-desc">จำนวนวันที่คุณทำกิจวัตรสำเร็จครบทุกอย่าง</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="halal">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-icon">🍽️</span>
+        <h2>อาหารฮาลาล</h2>
+        <p>ค้นหาสถานที่รับประทานอาหารฮาลาล</p>
+      </div>
+      <div class="halal-card reveal">
+        <span class="halal-icon">📍</span>
+        <h3>ค้นหาร้านอาหารฮาลาลใกล้คุณ</h3>
+        <p>ค้นหาร้านอาหารและสถานที่ที่คุณสนใจผ่านแผนที่</p>
+        <button class="btn btn-gold" type="button" id="halal-btn">ค้นหาร้านฮาลาล</button>
+        <p class="halal-status" id="halal-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calendar">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-icon">🗓️</span>
+        <h2>ปฏิทินอิสลาม</h2>
+        <p>วันสำคัญและเดือนตามปฏิทินฮิจเราะห์</p>
+      </div>
+      <div class="calendar-grid">
+        <article class="cal-card reveal">
+          <h3>วันที่ฮิจเราะห์</h3>
+          <span class="cal-big" id="hijri-day"></span>
+          <span class="cal-sub" id="hijri-month-year"></span>
+        </article>
+        <article class="cal-card reveal">
+          <h3>วันที่ปฏิทินสากล</h3>
+          <span class="cal-week" id="gregorian-weekday"></span>
+          <span class="cal-big" id="gregorian-day"></span>
+          <span class="cal-sub" id="gregorian-month-year"></span>
+        </article>
+        <article class="cal-card reveal">
+          <h3>เดือนอิสลาม</h3>
+          <div class="month-chips" id="month-chips"></div>
+        </article>
+        <article class="cal-card reveal">
+          <h3>วันสำคัญทางศาสนา</h3>
+          <ul class="event-list" id="event-list"></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#home">
+          <svg class="brand-logo" viewBox="0 0 34 34" aria-hidden="true">
+            <defs>
+              <mask id="footer-mask">
+                <rect width="34" height="34" fill="black"/>
+                <circle cx="17" cy="17" r="13" fill="white"/>
+                <circle cx="22.5" cy="13.5" r="10.5" fill="black"/>
+              </mask>
+            </defs>
+            <circle cx="17" cy="17" r="13" fill="#E8C66F" mask="url(#footer-mask)"/>
+            <path d="M23 8.5 L24.8 12.2 L28.5 14 L24.8 15.8 L23 19.5 L21.2 15.8 L17.5 14 L21.2 12.2 Z" fill="#E8C66F"/>
+          </svg>
+          <span class="brand-name">มุสลิมไลฟ์</span>
+        </a>
+        <p>เว็บไซต์ให้ความรู้และเครื่องมือสำหรับชาวมุสลิมในชีวิตประจำวัน รวมเวลาละหมาด อัลกุรอาน บทดุอาร์ และอาหารฮาลาลไว้ในที่เดียว</p>
+      </div>
+      <div class="footer-col">
+        <h4>เมนูลัด</h4>
+        <a href="#home">หน้าแรก</a>
+        <a href="#prayer">เวลาละหมาด</a>
+        <a href="#quran">อัลกุรอาน</a>
+        <a href="#dua">บทดุอาร์</a>
+      </div>
+      <div class="footer-col">
+        <h4>เพิ่มเติม</h4>
+        <a href="#routine">กิจวัตร</a>
+        <a href="#halal">อาหารฮาลาล</a>
+        <a href="#calendar">ปฏิทินอิสลาม</a>
+      </div>
+    </div>
+    <p class="footer-tagline">"เว็บไซต์เพื่อการเรียนรู้และการดำเนินชีวิตตามวิถีอิสลาม"</p>
+    <p class="footer-copy">© 2026 Muslim Life — มุสลิมไลฟ์</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="routine-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="routine-modal-title">
+    <button class="modal-x" id="routine-modal-close" type="button" aria-label="ปิดหน้าต่าง">×</button>
+    <h3 id="routine-modal-title">เพิ่มกิจวัตรใหม่</h3>
+    <form id="routine-form" novalidate>
+      <label class="field">
+        <span>ชื่อกิจวัตร</span>
+        <input type="text" id="routine-title" maxlength="80" placeholder="เช่น ละหมาดซุบฮี" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>รายละเอียดเพิ่มเติม</span>
+        <textarea id="routine-detail" rows="2" maxlength="200" placeholder="รายละเอียดของกิจวัตร (ไม่บังคับ)"></textarea>
+      </label>
+      <label class="field">
+        <span>หมวดหมู่กิจวัตร</span>
+        <select id="routine-category"></select>
+      </label>
+      <label class="field">
+        <span>เวลาที่ทำกิจวัตร</span>
+        <input type="time" id="routine-time">
+      </label>
+      <div class="field">
+        <span>แสดงกิจวัตรนี้</span>
+        <div class="repeat-options">
+          <label class="repeat-option">
+            <input type="radio" name="repeat" id="repeat-daily" value="daily" checked>
+            <span>ทุกวัน</span>
+          </label>
+          <label class="repeat-option">
+            <input type="radio" name="repeat" id="repeat-once" value="once">
+            <span>เฉพาะวันที่เลือก</span>
+          </label>
+        </div>
+        <input type="date" id="routine-date" hidden>
+      </div>
+      <p class="form-error" id="routine-error" hidden>กรุณาใส่ชื่อกิจวัตรก่อนบันทึก</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline-gold" type="button" id="routine-cancel">ยกเลิก</button>
+        <button class="btn btn-gold" type="submit" id="routine-save">บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirm-modal" hidden>
+  <div class="modal-card confirm-card" role="alertdialog" aria-modal="true">
+    <span class="confirm-icon">🗑️</span>
+    <h3>ยืนยันการลบกิจวัตร</h3>
+    <p id="confirm-text"></p>
+    <div class="modal-actions modal-actions-center">
+      <button class="btn btn-outline-gold" type="button" id="confirm-cancel">ยกเลิก</button>
+      <button class="btn btn-danger" type="button" id="confirm-ok">ยืนยันการลบ</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
