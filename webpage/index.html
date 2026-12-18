@@ -3,11 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>การบ้านของฉัน</title>
+  <title>muslim Life</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>การบ้านของฉัน</h1>
+  <div class="page">
+    <div class="top-pattern"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">muslim <em>Life</em></span>
+      </div>
+      <nav class="nav">
+        <a href="#about">เกี่ยวกับ</a>
+        <a href="#lifestyle">วิถีชีวิต</a>
+        <a href="#values">คุณค่า</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="float-accent accent-left">☾</span>
+        <span class="float-accent accent-right">✦</span>
+        <div class="ornament ornament-top">☾</div>
+        <p class="eyebrow">วิถีแห่งสันติ · ทุกวัน</p>
+        <h1>ใช้ชีวิตอย่างงดงาม<br><span>ในทุกช่วงเวลา</span></h1>
+        <p class="lead">แรงบันดาลใจเล็ก ๆ สำหรับทุกวัน ที่เตือนใจให้เราเดินบนทางแห่งความดี ด้วยความสงบ และความกรุณา</p>
+        <a class="cta" href="#lifestyle">สำรวจวิถีชีวิต <span>→</span></a>
+        <div class="ornament ornament-bottom">✧ ✦ ✧</div>
+      </section>
+
+      <div class="divider"><span>✦</span></div>
+
+      <section class="prayer" id="prayer">
+        <div class="prayer-inner">
+          <p class="eyebrow">เวลาละหมาด</p>
+          <h2>เลือกเวลาตามประเทศของคุณ</h2>
+          <label class="select-wrap">
+            <span>ประเทศ</span>
+            <select id="country-select"></select>
+          </label>
+          <div class="prayer-times" id="prayer-times"></div>
+        </div>
+      </section>
+
+      <div class="divider"><span>✦</span></div>
+
+      <section class="calendar" id="calendar">
+        <div class="calendar-inner">
+          <p class="eyebrow">ปฏิทินอิสลาม</p>
+          <h2>วันนี้ตามปฏิทินฮิจเราะห์</h2>
+          <div class="hijri-date">
+            <span class="hijri-day" id="hijri-day"></span>
+            <div class="hijri-detail">
+              <span class="hijri-month" id="hijri-month"></span>
+              <span class="hijri-year" id="hijri-year"></span>
+            </div>
+          </div>
+          <p class="gregorian" id="gregorian"></p>
+          <button class="cal-toggle" id="cal-toggle" type="button">ดูปฏิทินทั้งเดือน ▾</button>
+          <div class="month-panel" id="month-panel" hidden>
+            <div class="month-head">
+              <button type="button" id="prev-month" aria-label="เดือนก่อน">‹</button>
+              <span id="calendar-title"></span>
+              <button type="button" id="next-month" aria-label="เดือนถัดไป">›</button>
+            </div>
+            <div class="weekdays">
+              <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"><span>✦</span></div>
+
+      <section class="cards" id="about">
+        <article class="card">
+          <div class="card-icon">☪</div>
+          <h2>ศรัทธา</h2>
+          <p>จุดยึดเหนี่ยวที่ทำให้ทุกก้าวมีความหมาย เริ่มต้นวันด้วยเจตนาที่ดีและจบด้วยความขอบคุณ</p>
+        </article>
+        <article class="card" id="lifestyle">
+          <div class="card-icon">✦</div>
+          <h2>วิถีชีวิต</h2>
+          <p>ความเรียบง่ายที่เปี่ยมคุณค่า ทั้งในเรื่องอาหาร การแต่งกาย และการใช้เวลากับคนที่รัก</p>
+        </article>
+        <article class="card" id="values">
+          <div class="card-icon">☾</div>
+          <h2>คุณค่า</h2>
+          <p>ความซื่อสัตย์ ความเมตตา และการให้ ที่หล่อหลอมให้ชีวิตสงบและมั่นคงแท้จริง</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="quote">
+      <span class="quote-mark">❝</span>
+      <p>“จงทำความดีแม้จะเล็กน้อย เพราะความดีเล็ก ๆ ย่อมมีค่าในสายตาของพระผู้สร้าง”</p>
+      <span class="quote-source">— คติสอนใจประจำวัน</span>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
