@@ -274,6 +274,35 @@ app.delete("/api/completions/:date/:itemId", async (req, res) => {
   res.status(204).end();
 });
 
+const mockItemTitles = [
+  "ละหมาดซุบฮี",
+  "อ่านอัลกุรอาน 1 หน้า",
+  "อ่านดุอาร์ก่อนนอน",
+  "ออกกำลังกาย 30 นาที",
+  "อ่านหนังสือ 15 นาที"
+];
+
+const mockItems = [];
+mockItemTitles.forEach((title) => {
+  [0, 1].forEach(() => {
+    mockItems.push({
+      id: mockItems.length + 1,
+      title,
+      detail: "",
+      category: "other",
+      time: "",
+      repeat: "daily",
+      date: null,
+      done: false,
+      createdAt: "2026-12-18 00:00:00"
+    });
+  });
+});
+
+app.get("/api/mock-items", (req, res) => {
+  res.json(mockItems);
+});
+
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "ไม่พบ path ของ API นี้" });
 });
