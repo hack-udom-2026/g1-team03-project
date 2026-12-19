@@ -225,7 +225,7 @@ const routineCategories = [
   { id: "fasting", icon: "🌙", name: "การถือศีลอด" },
   { id: "good", icon: "💚", name: "การทำความดี" },
   { id: "learn", icon: "📚", name: "การเรียนรู้" },
-  { id: "health", icon: "🏃", name: "สุขภาพและการออกกำนังกาย" },
+  { id: "health", icon: "🏃", name: "สุขภาพและการออกกำลังกาย" },
   { id: "other", icon: "✨", name: "อื่น ๆ" }
 ];
 
