@@ -194,14 +194,9 @@
       <div class="routine-board reveal">
         <div class="api-error" id="api-error" hidden></div>
         <div class="board-top">
-          <div class="date-nav">
-            <button class="date-btn" id="prev-day" type="button" aria-label="ดูวันก่อนหน้า">‹</button>
-            <div class="date-display">
-              <span id="routine-date"></span>
-              <span class="date-today-tag" id="today-tag">วันนี้</span>
-            </div>
-            <button class="date-btn" id="next-day" type="button" aria-label="ดูวันถัดไป">›</button>
-            <button class="btn btn-outline-gold btn-sm" id="goto-today" type="button">วันนี้</button>
+          <div class="board-title">
+            <h3>ตารางกิจวัตรรายวัน</h3>
+            <p>ติ๊กได้ทุกช่องตลอดแนว 7 วัน และเมื่อทำครบในวันไหน จะมีไฟ 🔥 ขึ้นมาที่หัวคอลัมน์ของวันนั้น</p>
           </div>
           <button class="btn btn-gold" id="open-add" type="button">+ เพิ่มกิจวัตร</button>
         </div>
@@ -221,12 +216,14 @@
           </div>
         </div>
 
-        <ul class="routine-list" id="routine-list"></ul>
-        <p class="routine-empty" id="routine-empty" hidden>ยังไม่มีกิจวัตรสำหรับวันนี้ กดปุ่ม “+ เพิ่มกิจวัตร” เพื่อเริ่มต้นสะสมความดี</p>
+        <div class="routine-table-wrap">
+          <table class="routine-table" id="routine-table"></table>
+        </div>
+        <p class="routine-empty" id="routine-empty" hidden>ยังไม่มีกิจวัตร กดปุ่ม “+ เพิ่มกิจวัตร” เพื่อเริ่มต้นสะสมความดี</p>
       </div>
 
       <div class="stat-wrap reveal">
-        <h3 class="stat-heading">สรุปสถิติของวันที่เลือก <span id="stat-date-label"></span></h3>
+        <h3 class="stat-heading">สรุปสถิติของวันนี้ <span id="stat-date-label"></span></h3>
         <div class="stat-grid">
           <div class="stat-card">
             <span class="stat-num" id="stat-total">0</span>

@@ -265,7 +265,6 @@ async function apiRequest(path, options) {
 let routineItems = [];
 let routineCompletions = {};
 
-let selectedRoutineDate = new Date();
 let editingRoutineId = null;
 let deletingRoutineId = null;
 
@@ -435,64 +434,89 @@ function routineStats(key) {
   return { total: list.length, done: doneCount };
 }
 
+function weekDates() {
+  const days = [];
+  for (let i = 6; i >= 0; i -= 1) {
+    const day = new Date();
+    day.setDate(day.getDate() - i);
+    days.push(day);
+  }
+  return days;
+}
+
+function isDayComplete(key) {
+  const stats = routineStats(key);
+  return stats.total > 0 && stats.done === stats.total;
+}
+
 function renderRoutineBoard() {
-  const key = routineDateKey(selectedRoutineDate);
-  const isToday = key === routineDateKey(new Date());
+  const days = weekDates();
+  const todayKey = routineDateKey(new Date());
+  const dayNames = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
 
-  document.getElementById("routine-date").textContent =
-    selectedRoutineDate.toLocaleDateString("th-TH", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-  document.getElementById("today-tag").hidden = !isToday;
-  document.getElementById("stat-date-label").textContent =
-    selectedRoutineDate.toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" });
+  let head = `<tr><th class="name-head">กิจวัตร</th>`;
+  days.forEach((day) => {
+    const key = routineDateKey(day);
+    head += `<th class="day-head${key === todayKey ? " today" : ""}">` +
+      `<span class="day-flame" data-key="${key}">${isDayComplete(key) ? "🔥" : ""}</span>` +
+      `<span class="day-name">${dayNames[day.getDay()]}</span>` +
+      `<span class="day-num">${day.getDate()}</span>` +
+      `</th>`;
+  });
+  head += `</tr>`;
 
-  const list = routinesForDate(key);
-  const doneMap = routineCompletions[key] || {};
-  const listEl = document.getElementById("routine-list");
-  listEl.innerHTML = "";
+  const rows = routineItems
+    .filter((item) => item.repeat === "daily" ||
+      (item.repeat === "once" && days.some((day) => routineDateKey(day) === item.date)))
+    .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
 
-  list.forEach((item) => {
-    const isDone = Boolean(doneMap[item.id]);
+  let body = "";
+  rows.forEach((item) => {
     const cat = routineCategory(item.category);
     const onceChip = item.repeat === "once"
       ? `<span class="chip">📅 ${new Date(item.date + "T00:00:00").toLocaleDateString("th-TH", { day: "numeric", month: "short" })}</span>`
       : "";
-    const row = document.createElement("li");
-    row.className = "routine-item" + (isDone ? " done" : "");
-    row.dataset.id = item.id;
-    row.innerHTML =
-      `<button class="routine-check" type="button" data-toggle="${item.id}" aria-pressed="${isDone}" aria-label="ทำสำเร็จ">${isDone ? "✓" : ""}</button>` +
-      `<div class="routine-info">` +
+    body += `<tr class="routine-row">`;
+    body += `<td class="name-cell"><div class="name-wrap"><div class="name-info">` +
       `<span class="routine-title">${escapeHtml(item.title)}</span>` +
       (item.detail ? `<span class="routine-detail">${escapeHtml(item.detail)}</span>` : "") +
       `<span class="routine-meta">` +
       `<span class="chip chip-time">🕒 ${item.time || "ไม่ระบุเวลา"}</span>` +
       `<span class="chip">${cat.icon} ${cat.name}</span>` +
       onceChip +
-      (isDone ? `<span class="done-badge">ทำสำเร็จแล้ว</span>` : "") +
       `</span></div>` +
       `<div class="routine-actions">` +
       `<button class="icon-btn icon-edit" type="button" data-edit="${item.id}" aria-label="แก้ไขกิจวัตร">✏️</button>` +
       `<button class="icon-btn icon-delete" type="button" data-delete="${item.id}" aria-label="ลบกิจวัตร">🗑️</button>` +
-      `</div>`;
-    listEl.appendChild(row);
+      `</div></div></td>`;
+    days.forEach((day) => {
+      const key = routineDateKey(day);
+      if (item.repeat === "once" && item.date !== key) {
+        body += `<td class="tick-cell off">–</td>`;
+        return;
+      }
+      const done = Boolean((routineCompletions[key] || {})[item.id]);
+      body += `<td class="tick-cell${key === todayKey ? " today" : ""}">` +
+        `<button class="routine-check${done ? " on" : ""}" type="button" data-toggle="${item.id}" data-date="${key}" aria-pressed="${done}" aria-label="ทำสำเร็จ">${done ? "✓" : ""}</button>` +
+        `</td>`;
+    });
+    body += `</tr>`;
   });
 
-  document.getElementById("routine-empty").hidden = list.length > 0;
+  document.getElementById("routine-table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+  document.getElementById("routine-empty").hidden = rows.length > 0;
 
-  const stats = routineStats(key);
+  const stats = routineStats(todayKey);
   const percent = stats.total ? Math.round((stats.done / stats.total) * 100) : 0;
 
   document.getElementById("progress-count").textContent =
-    `คุณทำกิจวัตรสำเร็จแล้ว ${stats.done} จาก ${stats.total} รายการ`;
+    `วันนี้คุณทำกิจวัตรสำเร็จแล้ว ${stats.done} จาก ${stats.total} รายการ`;
   document.getElementById("progress-percent").textContent = percent + "%";
   document.getElementById("progress-fill").style.width = percent + "%";
   document.getElementById("celebrate").hidden = !(stats.total > 0 && stats.done === stats.total);
 
+  document.getElementById("stat-date-label").textContent =
+    new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("stat-total").textContent = stats.total;
   document.getElementById("stat-done").textContent = stats.done;
   document.getElementById("stat-todo").textContent = stats.total - stats.done;
@@ -535,22 +559,22 @@ function renderPerfectDays() {
   document.getElementById("perfect-days").textContent = count + " วัน";
 }
 
-async function toggleRoutineDone(id) {
-  const key = routineDateKey(selectedRoutineDate);
-  const wasFilled = Boolean(streakHistory()[key]);
+async function toggleRoutineDone(id, dateKey) {
+  const wasComplete = isDayComplete(dateKey);
+  const wasFilled = Boolean(streakHistory()[dateKey]);
   const streakBefore = currentStreak().count;
   try {
-    if (!routineCompletions[key]) {
-      routineCompletions[key] = {};
+    if (!routineCompletions[dateKey]) {
+      routineCompletions[dateKey] = {};
     }
-    const day = routineCompletions[key];
+    const day = routineCompletions[dateKey];
     if (day[id]) {
-      await apiRequest("/completions/" + key + "/" + id, { method: "DELETE" });
+      await apiRequest("/completions/" + dateKey + "/" + id, { method: "DELETE" });
       delete day[id];
     } else {
       const row = await apiRequest("/completions", {
         method: "POST",
-        body: JSON.stringify({ date: key, itemId: Number(id) })
+        body: JSON.stringify({ date: dateKey, itemId: Number(id) })
       });
       day[id] = row.doneAt;
     }
@@ -560,19 +584,19 @@ async function toggleRoutineDone(id) {
     return;
   }
   renderRoutineBoard();
-  const check = document.querySelector(`.routine-check[data-toggle="${id}"]`);
+  const check = document.querySelector(`.routine-check[data-toggle="${id}"][data-date="${dateKey}"]`);
   if (check) {
     check.classList.add("pop");
   }
-  if (!wasFilled && streakHistory()[key]) {
+  if (!wasComplete && isDayComplete(dateKey)) {
+    const flame = document.querySelector(`.day-flame[data-key="${dateKey}"]`);
+    if (flame) {
+      flame.classList.add("pop");
+    }
+  }
+  if (!wasFilled && streakHistory()[dateKey]) {
     celebrateStreak(streakBefore, currentStreak().count);
   }
-}
-
-function shiftRoutineDay(step) {
-  selectedRoutineDate = new Date(selectedRoutineDate);
-  selectedRoutineDate.setDate(selectedRoutineDate.getDate() + step);
-  renderRoutineBoard();
 }
 
 function syncRepeatDateInput() {
@@ -590,7 +614,7 @@ function openAddRoutine() {
   editingRoutineId = null;
   document.getElementById("routine-modal-title").textContent = "เพิ่มกิจวัตรใหม่";
   document.getElementById("routine-form").reset();
-  document.getElementById("routine-date").value = routineDateKey(selectedRoutineDate);
+  document.getElementById("routine-date").value = routineDateKey(new Date());
   document.getElementById("routine-error").hidden = true;
   syncRepeatDateInput();
   document.getElementById("routine-modal").hidden = false;
@@ -610,7 +634,7 @@ function openEditRoutine(id) {
   document.getElementById("routine-time").value = item.time || "";
   document.getElementById("repeat-daily").checked = item.repeat === "daily";
   document.getElementById("repeat-once").checked = item.repeat === "once";
-  document.getElementById("routine-date").value = item.date || routineDateKey(selectedRoutineDate);
+  document.getElementById("routine-date").value = item.date || routineDateKey(new Date());
   document.getElementById("routine-error").hidden = true;
   syncRepeatDateInput();
   document.getElementById("routine-modal").hidden = false;
@@ -628,7 +652,7 @@ async function submitRoutineForm(event) {
 
   const repeat = document.getElementById("repeat-once").checked ? "once" : "daily";
   const date = repeat === "once"
-    ? (document.getElementById("routine-date").value || routineDateKey(selectedRoutineDate))
+    ? (document.getElementById("routine-date").value || routineDateKey(new Date()))
     : null;
 
   const values = {
@@ -918,12 +942,6 @@ function initRoutineFeature() {
     categorySelect.appendChild(option);
   });
 
-  document.getElementById("prev-day").addEventListener("click", () => shiftRoutineDay(-1));
-  document.getElementById("next-day").addEventListener("click", () => shiftRoutineDay(1));
-  document.getElementById("goto-today").addEventListener("click", () => {
-    selectedRoutineDate = new Date();
-    renderRoutineBoard();
-  });
   document.getElementById("open-add").addEventListener("click", openAddRoutine);
   document.getElementById("routine-modal-close").addEventListener("click", closeRoutineModal);
   document.getElementById("routine-cancel").addEventListener("click", closeRoutineModal);
@@ -955,10 +973,10 @@ function initRoutineFeature() {
     }
   });
 
-  document.getElementById("routine-list").addEventListener("click", (event) => {
+  document.getElementById("routine-table").addEventListener("click", (event) => {
     const toggle = event.target.closest("[data-toggle]");
     if (toggle) {
-      toggleRoutineDone(toggle.dataset.toggle);
+      toggleRoutineDone(toggle.dataset.toggle, toggle.dataset.date);
       return;
     }
     const edit = event.target.closest("[data-edit]");
