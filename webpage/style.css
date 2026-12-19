@@ -1237,6 +1237,7 @@ body {
 }
 
 .field input[type="text"],
+.field input[type="password"],
 .field input[type="time"],
 .field input[type="date"],
 .field select,
@@ -1968,4 +1969,66 @@ body {
   background: var(--green);
   border-color: var(--green);
   color: var(--gold);
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-user-name {
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-user-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.nav-user-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--green-deep);
+}
+
+.nav-user-btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--green-deep);
+}
+
+.nav-user-btn-gold:hover {
+  background: #DDB757;
+}
+
+.login-desc {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.login-actions {
+  margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .nav-user-name {
+    max-width: 80px;
+  }
 }

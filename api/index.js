@@ -29,6 +29,7 @@ async function initDatabase() {
       repeat TEXT NOT NULL DEFAULT 'daily',
       date TEXT,
       done INTEGER NOT NULL DEFAULT 0,
+      user_id INTEGER,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
@@ -40,13 +41,32 @@ async function initDatabase() {
       PRIMARY KEY (date_key, item_id)
     )
   `).run();
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      username TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      salt TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS sessions (
+      token TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `).run();
+  await addColumnIfMissing("items", "user_id");
+}
 
-  const row = await env.DB.prepare("SELECT COUNT(*) AS count FROM items").first();
-  if (!row || row.count === 0) {
-    for (const item of seedItems) {
-      await env.DB.prepare(
-        "INSERT INTO items (title, detail, category, time, repeat, date) VALUES (?, ?, ?, ?, ?, ?)"
-      ).bind(item.title, item.detail, item.category, item.time, item.repeat, item.date).run();
+async function addColumnIfMissing(table, column) {
+  try {
+    await env.DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} INTEGER`).run();
+  } catch (error) {
+    if (!String(error && error.message).includes("duplicate column")) {
+      throw error;
     }
   }
 }
@@ -61,6 +81,70 @@ function ensureDatabase() {
     });
   }
   return databaseReady;
+}
+
+function hexRandom(bytes) {
+  const buffer = new Uint8Array(bytes);
+  crypto.getRandomValues(buffer);
+  return Array.from(buffer, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPassword(password, salt) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(salt), iterations: 100000 },
+    key,
+    256
+  );
+  return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function sessionCookie(token) {
+  return token
+    ? `session=${token}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax`
+    : `session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`;
+}
+
+function tokenFromRequest(req) {
+  const cookie = req.headers.cookie || "";
+  const match = cookie.match(/(?:^|;\s*)session=([a-f0-9]{64})/);
+  return match ? match[1] : null;
+}
+
+async function createSession(userId) {
+  const token = hexRandom(32);
+  await env.DB.prepare(
+    "INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, datetime('now', '+30 days'))"
+  ).bind(token, userId).run();
+  return token;
+}
+
+async function currentUser(req) {
+  const token = tokenFromRequest(req);
+  if (!token) {
+    return null;
+  }
+  const row = await env.DB.prepare(`
+    SELECT u.id, u.username
+    FROM sessions s JOIN users u ON u.id = s.user_id
+    WHERE s.token = ? AND s.expires_at > datetime('now')
+  `).bind(token).first();
+  return row || null;
+}
+
+async function requireUser(req, res) {
+  const user = await currentUser(req);
+  if (!user) {
+    res.status(401).json({ error: "กรุณาเข้าสู่ระบบก่อนใช้งานกิจวัตร" });
+    return null;
+  }
+  return user;
 }
 
 function toItem(row) {
@@ -127,16 +211,97 @@ function checkFields(body, { requireTitle }) {
   return { values };
 }
 
+app.post("/api/auth/register", async (req, res) => {
+  await ensureDatabase();
+  const body = req.body || {};
+  const username = typeof body.username === "string" ? body.username.trim() : "";
+  const password = typeof body.password === "string" ? body.password : "";
+  if (username.length < 2 || username.length > 30) {
+    res.status(400).json({ error: "ชื่อผู้ใช้ต้องยาว 2-30 ตัวอักษร" });
+    return;
+  }
+  if (password.length < 4) {
+    res.status(400).json({ error: "รหัสผ่านต้องมีอย่างน้อย 4 ตัว" });
+    return;
+  }
+  const taken = await env.DB.prepare(
+    "SELECT id FROM users WHERE username = ?"
+  ).bind(username).first();
+  if (taken) {
+    res.status(400).json({ error: "มีคนใช้ชื่อนี้แล้ว กรุณาตั้งชื่อใหม่" });
+    return;
+  }
+  const salt = hexRandom(16);
+  const passwordHash = await hashPassword(password, salt);
+  const user = await env.DB.prepare(
+    "INSERT INTO users (username, password_hash, salt) VALUES (?, ?, ?) RETURNING id, username"
+  ).bind(username, passwordHash, salt).first();
+  for (const item of seedItems) {
+    await env.DB.prepare(
+      "INSERT INTO items (title, detail, category, time, repeat, date, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    ).bind(item.title, item.detail, item.category, item.time, item.repeat, item.date, user.id).run();
+  }
+  const token = await createSession(user.id);
+  res.setHeader("Set-Cookie", sessionCookie(token));
+  res.status(201).json({ username: user.username });
+});
+
+app.post("/api/auth/login", async (req, res) => {
+  await ensureDatabase();
+  const body = req.body || {};
+  const username = typeof body.username === "string" ? body.username.trim() : "";
+  const password = typeof body.password === "string" ? body.password : "";
+  const user = await env.DB.prepare(
+    "SELECT id, username, password_hash, salt FROM users WHERE username = ?"
+  ).bind(username).first();
+  if (!user) {
+    res.status(401).json({ error: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" });
+    return;
+  }
+  const passwordHash = await hashPassword(password, user.salt);
+  if (passwordHash !== user.password_hash) {
+    res.status(401).json({ error: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" });
+    return;
+  }
+  const token = await createSession(user.id);
+  res.setHeader("Set-Cookie", sessionCookie(token));
+  res.json({ username: user.username });
+});
+
+app.post("/api/auth/logout", async (req, res) => {
+  await ensureDatabase();
+  const token = tokenFromRequest(req);
+  if (token) {
+    await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
+  }
+  res.setHeader("Set-Cookie", sessionCookie(null));
+  res.json({ ok: true });
+});
+
+app.get("/api/auth/me", async (req, res) => {
+  await ensureDatabase();
+  const user = await currentUser(req);
+  if (!user) {
+    res.status(401).json({ error: "ยังไม่ได้เข้าสู่ระบบ" });
+    return;
+  }
+  res.json({ username: user.username });
+});
+
 app.get("/api/items", async (req, res) => {
   await ensureDatabase();
+  const user = await requireUser(req, res);
+  if (!user) return;
   const result = await env.DB.prepare(
-    "SELECT * FROM items ORDER BY time ASC, id ASC"
-  ).all();
+    "SELECT * FROM items WHERE user_id = ? ORDER BY time ASC, id ASC"
+  ).bind(user.id).all();
   res.json(result.results.map(toItem));
 });
 
 app.post("/api/items", async (req, res) => {
   await ensureDatabase();
+  const user = await requireUser(req, res);
+  if (!user) return;
   const body = req.body || {};
   const check = checkFields(body, { requireTitle: true });
   if (check.error) {
@@ -149,28 +314,31 @@ app.post("/api/items", async (req, res) => {
     return;
   }
   const result = await env.DB.prepare(
-    "INSERT INTO items (title, detail, category, time, repeat, date) VALUES (?, ?, ?, ?, ?, ?) RETURNING *"
+    "INSERT INTO items (title, detail, category, time, repeat, date, user_id) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *"
   ).bind(
     v.title,
     v.detail || "",
     v.category || "other",
     v.time || "",
     v.repeat || "daily",
-    v.date || null
+    v.date || null,
+    user.id
   ).first();
   res.status(201).json(toItem(result));
 });
 
 app.put("/api/items/:id", async (req, res) => {
   await ensureDatabase();
+  const user = await requireUser(req, res);
+  if (!user) return;
   const id = badId(req.params.id);
   if (!id) {
     res.status(400).json({ error: "id ไม่ถูกต้อง" });
     return;
   }
   const existing = await env.DB.prepare(
-    "SELECT * FROM items WHERE id = ?"
-  ).bind(id).first();
+    "SELECT * FROM items WHERE id = ? AND user_id = ?"
+  ).bind(id, user.id).first();
   if (!existing) {
     res.status(404).json({ error: "ไม่พบรายการ" });
     return;
@@ -203,12 +371,16 @@ app.put("/api/items/:id", async (req, res) => {
 
 app.delete("/api/items/:id", async (req, res) => {
   await ensureDatabase();
+  const user = await requireUser(req, res);
+  if (!user) return;
   const id = badId(req.params.id);
   if (!id) {
     res.status(400).json({ error: "id ไม่ถูกต้อง" });
     return;
   }
-  const result = await env.DB.prepare("DELETE FROM items WHERE id = ?").bind(id).run();
+  const result = await env.DB.prepare(
+    "DELETE FROM items WHERE id = ? AND user_id = ?"
+  ).bind(id, user.id).run();
   if (!result.meta || result.meta.changes === 0) {
     res.status(404).json({ error: "ไม่พบรายการ" });
     return;
@@ -219,9 +391,14 @@ app.delete("/api/items/:id", async (req, res) => {
 
 app.get("/api/completions", async (req, res) => {
   await ensureDatabase();
-  const result = await env.DB.prepare(
-    "SELECT date_key, item_id, done_at FROM completions ORDER BY date_key ASC"
-  ).all();
+  const user = await requireUser(req, res);
+  if (!user) return;
+  const result = await env.DB.prepare(`
+    SELECT c.date_key, c.item_id, c.done_at
+    FROM completions c JOIN items i ON i.id = c.item_id
+    WHERE i.user_id = ?
+    ORDER BY c.date_key ASC
+  `).bind(user.id).all();
   res.json(result.results.map((row) => ({
     date: row.date_key,
     itemId: row.item_id,
@@ -231,6 +408,8 @@ app.get("/api/completions", async (req, res) => {
 
 app.post("/api/completions", async (req, res) => {
   await ensureDatabase();
+  const user = await requireUser(req, res);
+  if (!user) return;
   const body = req.body || {};
   const date = typeof body.date === "string" ? body.date : "";
   const itemId = badId(body.itemId);
@@ -238,7 +417,9 @@ app.post("/api/completions", async (req, res) => {
     res.status(400).json({ error: "กรุณาระบุ date (YYYY-MM-DD) และ itemId" });
     return;
   }
-  const item = await env.DB.prepare("SELECT id FROM items WHERE id = ?").bind(itemId).first();
+  const item = await env.DB.prepare(
+    "SELECT id FROM items WHERE id = ? AND user_id = ?"
+  ).bind(itemId, user.id).first();
   if (!item) {
     res.status(404).json({ error: "ไม่พบรายการ" });
     return;
@@ -259,9 +440,18 @@ app.post("/api/completions", async (req, res) => {
 
 app.delete("/api/completions/:date/:itemId", async (req, res) => {
   await ensureDatabase();
+  const user = await requireUser(req, res);
+  if (!user) return;
   const itemId = badId(req.params.itemId);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(req.params.date) || !itemId) {
     res.status(400).json({ error: "date หรือ itemId ไม่ถูกต้อง" });
+    return;
+  }
+  const item = await env.DB.prepare(
+    "SELECT id FROM items WHERE id = ? AND user_id = ?"
+  ).bind(itemId, user.id).first();
+  if (!item) {
+    res.status(404).json({ error: "ไม่พบรายการที่ทำสำเร็จนี้" });
     return;
   }
   const result = await env.DB.prepare(

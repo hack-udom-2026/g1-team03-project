@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>มุสลิมไลฟ์ | Muslim Life</title>
   <meta name="description" content="มุสลิมไลฟ์ เว็บไซต์ให้ความรู้และเครื่องมือสำหรับชาวมุสลิมในชีวิตประจำวัน">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>☪️</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231A4E7A'/><stop offset='1' stop-color='%230B2545'/></linearGradient><mask id='star'><rect width='100' height='100' fill='black'/><rect x='24.5' y='24.5' width='51' height='51' fill='white'/><polygon points='50,14 86,50 50,86 14,50' fill='white'/><polygon points='75.5,39.5 75.5,60.5 60.5,75.5 39.5,75.5 24.5,60.5 24.5,39.5 39.5,24.5 60.5,24.5' fill='black'/></mask><mask id='moon'><rect width='100' height='100' fill='black'/><circle cx='46.5' cy='53.5' r='11' fill='white'/><circle cx='51.5' cy='48' r='8.5' fill='black'/></mask></defs><rect width='100' height='100' rx='22' fill='url(%23bg)'/><rect width='100' height='100' fill='%23E8C66F' mask='url(%23star)'/><rect width='100' height='100' fill='%23E8C66F' mask='url(%23moon)'/><path d='M60 36 L62 41 L67 43 L62 45 L60 50 L58 45 L53 43 L58 41 Z' fill='%23F6E8C3'/></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,6 +34,11 @@
       <a href="#routine">กิจวัตร</a>
       <a href="#halal">อาหารฮาลาล</a>
     </nav>
+    <div class="nav-user">
+      <span class="nav-user-name" id="nav-username" hidden></span>
+      <button class="nav-user-btn" id="nav-logout" type="button" hidden>ออกจากระบบ</button>
+      <button class="nav-user-btn nav-user-btn-gold" id="nav-login" type="button" hidden>เข้าสู่ระบบ</button>
+    </div>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -345,6 +350,29 @@
     <p class="footer-copy">© 2026 Muslim Life — มุสลิมไลฟ์</p>
   </div>
 </footer>
+
+<div class="modal-overlay" id="login-modal" hidden>
+  <div class="modal-card login-card" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <button class="modal-x" id="login-modal-close" type="button" aria-label="ปิดหน้าต่าง">×</button>
+    <h3 id="login-modal-title">เข้าสู่ระบบ</h3>
+    <p class="login-desc">กิจวัตรประจำวันเป็นข้อมูลส่วนตัวของแต่ละคน กรุณาเข้าสู่ระบบเพื่อใช้งานครับ</p>
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span>ชื่อผู้ใช้</span>
+        <input type="text" id="login-username" maxlength="30" placeholder="ตั้งชื่อที่จำง่าย" autocomplete="username">
+      </label>
+      <label class="field">
+        <span>รหัสผ่าน</span>
+        <input type="password" id="login-password" maxlength="100" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="current-password">
+      </label>
+      <p class="form-error" id="login-error" hidden></p>
+      <div class="modal-actions-center login-actions">
+        <button class="btn btn-gold" type="submit" id="login-submit">เข้าสู่ระบบ</button>
+        <button class="btn btn-outline-gold" type="button" id="login-register">สมัครใช้งานใหม่</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div class="modal-overlay" id="routine-modal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="routine-modal-title">

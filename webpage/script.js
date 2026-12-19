@@ -257,9 +257,129 @@ async function apiRequest(path, options) {
     data = null;
   }
   if (!res.ok) {
+    if (res.status === 401 && !path.startsWith("/auth/")) {
+      currentUser = null;
+      updateLoginUi();
+      showLoginModal();
+    }
     throw new Error((data && data.error) || "API ตอบกลับด้วยสถานะ " + res.status);
   }
   return data;
+}
+
+let currentUser = null;
+
+function updateLoginUi() {
+  const nameEl = document.getElementById("nav-username");
+  const logoutBtn = document.getElementById("nav-logout");
+  const loginBtn = document.getElementById("nav-login");
+  if (currentUser) {
+    nameEl.textContent = "👤 " + currentUser.username;
+    nameEl.hidden = false;
+    logoutBtn.hidden = false;
+    loginBtn.hidden = true;
+  } else {
+    nameEl.hidden = true;
+    logoutBtn.hidden = true;
+    loginBtn.hidden = false;
+  }
+}
+
+function showLoginModal() {
+  document.getElementById("login-error").hidden = true;
+  document.getElementById("login-modal").hidden = false;
+  document.getElementById("login-username").focus();
+}
+
+function hideLoginModal() {
+  document.getElementById("login-modal").hidden = true;
+}
+
+async function doAuth(path, errorPrefix) {
+  const username = document.getElementById("login-username").value.trim();
+  const password = document.getElementById("login-password").value;
+  const errorEl = document.getElementById("login-error");
+  if (!username || !password) {
+    errorEl.textContent = "กรุณากรอกชื่อผู้ใช้และรหัสผ่านให้ครบ";
+    errorEl.hidden = false;
+    return;
+  }
+  const submitBtn = document.getElementById("login-submit");
+  const registerBtn = document.getElementById("login-register");
+  submitBtn.disabled = true;
+  registerBtn.disabled = true;
+  try {
+    currentUser = await apiRequest(path, {
+      method: "POST",
+      body: JSON.stringify({ username, password })
+    });
+    errorEl.hidden = true;
+    document.getElementById("login-password").value = "";
+    hideLoginModal();
+    updateLoginUi();
+    hideApiError();
+    await loadRoutineBoardFromApi();
+  } catch (error) {
+    errorEl.textContent = errorPrefix + error.message;
+    errorEl.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    registerBtn.disabled = false;
+  }
+}
+
+function submitLogin(event) {
+  event.preventDefault();
+  return doAuth("/auth/login", "เข้าสู่ระบบไม่สำเร็จ: ");
+}
+
+function submitRegister() {
+  return doAuth("/auth/register", "สมัครไม่สำเร็จ: ");
+}
+
+async function logout() {
+  try {
+    await apiRequest("/auth/logout", { method: "POST" });
+  } catch (error) {
+  }
+  currentUser = null;
+  routineItems = [];
+  routineCompletions = {};
+  updateLoginUi();
+  renderRoutineBoard();
+  showApiError("ออกจากระบบแล้ว กรุณาเข้าสู่ระบบเพื่อใช้งานตารางกิจวัตรของคุณ");
+  showLoginModal();
+}
+
+async function initAuthFlow() {
+  document.getElementById("login-form").addEventListener("submit", submitLogin);
+  document.getElementById("login-register").addEventListener("click", submitRegister);
+  document.getElementById("login-modal-close").addEventListener("click", hideLoginModal);
+  document.getElementById("nav-login").addEventListener("click", showLoginModal);
+  document.getElementById("nav-logout").addEventListener("click", logout);
+
+  const loginModal = document.getElementById("login-modal");
+  loginModal.addEventListener("click", (event) => {
+    if (event.target === loginModal) {
+      hideLoginModal();
+    }
+  });
+
+  try {
+    currentUser = await apiRequest("/auth/me");
+  } catch (error) {
+    currentUser = null;
+  }
+  updateLoginUi();
+  if (currentUser) {
+    loadRoutineBoardFromApi();
+  } else {
+    routineItems = [];
+    routineCompletions = {};
+    renderRoutineBoard();
+    showApiError("กรุณาเข้าสู่ระบบก่อนใช้งานตารางกิจวัตรของคุณ");
+    showLoginModal();
+  }
 }
 
 let routineItems = [];
@@ -611,6 +731,10 @@ function closeRoutineModal() {
 }
 
 function openAddRoutine() {
+  if (!currentUser) {
+    showLoginModal();
+    return;
+  }
   editingRoutineId = null;
   document.getElementById("routine-modal-title").textContent = "เพิ่มกิจวัตรใหม่";
   document.getElementById("routine-form").reset();
@@ -970,6 +1094,7 @@ function initRoutineFeature() {
     if (event.key === "Escape") {
       closeRoutineModal();
       closeConfirmModal();
+      hideLoginModal();
     }
   });
 
@@ -1003,7 +1128,7 @@ function initRoutineFeature() {
       "ยังไม่มีกิจวัตรที่ติ๊กสำเร็จในวันนี้ ติ๊กอย่างน้อย 1 รายการแล้วไฟจะลุกขึ้นเองเลย 🔥";
   });
 
-  loadRoutineBoardFromApi();
+  initAuthFlow();
 }
 
 initRoutineFeature();
