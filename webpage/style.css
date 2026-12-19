@@ -821,6 +821,11 @@ body {
   .moon-ring {
     animation: none;
   }
+
+  .login-gate-logo,
+  .login-gate-card {
+    animation: none;
+  }
 }
 
 .routine-board {
@@ -1226,6 +1231,10 @@ body {
 .field {
   display: block;
   margin-bottom: 14px;
+}
+
+.field[hidden] {
+  display: none;
 }
 
 .field > span {
@@ -2006,25 +2015,152 @@ body {
   color: var(--green-deep);
 }
 
-.nav-user-btn-gold {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--green-deep);
+body.logged-out .navbar,
+body.logged-out main,
+body.logged-out footer,
+body.logged-out .modal-overlay {
+  display: none;
 }
 
-.nav-user-btn-gold:hover {
-  background: #DDB757;
+body:not(.logged-out) .login-gate {
+  display: none;
 }
 
-.login-desc {
+.login-gate {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #064A38 0%, #075B45 45%, #0A7A5A 100%);
+}
+
+.login-gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(232, 198, 111, 0.14) 1.2px, transparent 1.6px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.login-gate-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border-top: 4px solid var(--gold);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(4, 40, 29, 0.35);
+  padding: 36px 30px 32px;
+  text-align: center;
+  animation: slideUp 0.35s ease;
+}
+
+.login-gate-logo {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 10px 24px rgba(7, 91, 69, 0.3));
+  animation: float 6s ease-in-out infinite;
+}
+
+.login-gate-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.login-gate-title {
+  color: var(--green);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.login-gate-desc {
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.login-gate .field {
+  text-align: left;
+}
+
+.login-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.login-gate .field {
   margin-bottom: 16px;
 }
 
-.login-actions {
-  margin-top: 6px;
+.login-gate .field > span {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.login-gate .input-wrap input {
+  width: 100%;
+  padding: 13px 14px 13px 44px;
+  border-radius: 14px;
+  border: 1.5px solid #DCE5DD;
+  background: #F7FAF6;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.login-gate .input-wrap input:focus {
+  outline: none;
+  border-color: var(--gold-deep);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(232, 198, 111, 0.22);
+}
+
+.login-gate .btn {
+  font-size: 15.5px;
+  padding: 14px 34px;
+}
+
+.login-gate .btn-gold {
+  background: linear-gradient(135deg, #EFD692, var(--gold) 55%, #DDB757);
+  box-shadow: 0 10px 24px rgba(201, 161, 59, 0.35);
+}
+
+.login-gate .btn-gold:hover {
+  box-shadow: 0 14px 28px rgba(201, 161, 59, 0.45);
+}
+
+.login-gate .form-error {
+  background: #FDECEA;
+  border: 1px solid #F2C4C0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 6px;
 }
 
 @media (max-width: 560px) {

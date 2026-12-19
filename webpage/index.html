@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231A4E7A'/><stop offset='1' stop-color='%230B2545'/></linearGradient><mask id='star'><rect width='100' height='100' fill='black'/><rect x='24.5' y='24.5' width='51' height='51' fill='white'/><polygon points='50,14 86,50 50,86 14,50' fill='white'/><polygon points='75.5,39.5 75.5,60.5 60.5,75.5 39.5,75.5 24.5,60.5 24.5,39.5 39.5,24.5 60.5,24.5' fill='black'/></mask><mask id='moon'><rect width='100' height='100' fill='black'/><circle cx='46.5' cy='53.5' r='11' fill='white'/><circle cx='51.5' cy='48' r='8.5' fill='black'/></mask></defs><rect width='100' height='100' rx='22' fill='url(%23bg)'/><rect width='100' height='100' fill='%23E8C66F' mask='url(%23star)'/><rect width='100' height='100' fill='%23E8C66F' mask='url(%23moon)'/><path d='M60 36 L62 41 L67 43 L62 45 L60 50 L58 45 L53 43 L58 41 Z' fill='%23F6E8C3'/></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="logged-out">
 
 <header class="navbar" id="navbar">
   <div class="container nav-inner">
@@ -37,7 +37,6 @@
     <div class="nav-user">
       <span class="nav-user-name" id="nav-username" hidden></span>
       <button class="nav-user-btn" id="nav-logout" type="button" hidden>ออกจากระบบ</button>
-      <button class="nav-user-btn nav-user-btn-gold" id="nav-login" type="button" hidden>เข้าสู่ระบบ</button>
     </div>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -351,22 +350,66 @@
   </div>
 </footer>
 
-<div class="modal-overlay" id="login-modal" hidden>
-  <div class="modal-card login-card" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
-    <button class="modal-x" id="login-modal-close" type="button" aria-label="ปิดหน้าต่าง">×</button>
-    <h3 id="login-modal-title">เข้าสู่ระบบ</h3>
-    <p class="login-desc">กิจวัตรประจำวันเป็นข้อมูลส่วนตัวของแต่ละคน กรุณาเข้าสู่ระบบเพื่อใช้งานครับ</p>
+<div class="login-gate" id="login-gate">
+  <div class="login-gate-card">
+    <div class="login-gate-logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" role="img">
+        <defs>
+          <linearGradient id="gate-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1A4E7A"/>
+            <stop offset="1" stop-color="#0B2545"/>
+          </linearGradient>
+          <mask id="gate-star">
+            <rect width="100" height="100" fill="black"/>
+            <rect x="24.5" y="24.5" width="51" height="51" fill="white"/>
+            <polygon points="50,14 86,50 50,86 14,50" fill="white"/>
+            <polygon points="75.5,39.5 75.5,60.5 60.5,75.5 39.5,75.5 24.5,60.5 24.5,39.5 39.5,24.5 60.5,24.5" fill="black"/>
+          </mask>
+          <mask id="gate-moon">
+            <rect width="100" height="100" fill="black"/>
+            <circle cx="46.5" cy="53.5" r="11" fill="white"/>
+            <circle cx="51.5" cy="48" r="8.5" fill="black"/>
+          </mask>
+        </defs>
+        <rect width="100" height="100" rx="22" fill="url(#gate-bg)"/>
+        <rect width="100" height="100" fill="#E8C66F" mask="url(#gate-star)"/>
+        <rect width="100" height="100" fill="#E8C66F" mask="url(#gate-moon)"/>
+        <path d="M60 36 L62 41 L67 43 L62 45 L60 50 L58 45 L53 43 L58 41 Z" fill="#F6E8C3"/>
+      </svg>
+    </div>
+    <h1 class="login-gate-title">มุสลิมไลฟ์</h1>
+    <p class="login-gate-desc">เว็บไซต์เพื่อการเรียนรู้และการดำเนินชีวิตตามวิถีอิสลาม<br>กรุณาเข้าสู่ระบบเพื่อใช้งานกิจวัตรประจำวันของคุณ</p>
     <form id="login-form" novalidate>
       <label class="field">
-        <span>ชื่อผู้ใช้</span>
-        <input type="text" id="login-username" maxlength="30" placeholder="ตั้งชื่อที่จำง่าย" autocomplete="username">
+        <span>ชื่อ</span>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">👤</span>
+          <input type="text" id="login-username" maxlength="30" placeholder="ตั้งชื่อที่จำง่าย" autocomplete="username">
+        </div>
       </label>
       <label class="field">
         <span>รหัสผ่าน</span>
-        <input type="password" id="login-password" maxlength="100" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="current-password">
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">🔒</span>
+          <input type="password" id="login-password" maxlength="100" placeholder="อย่างน้อย 4 ตัวอักษร" autocomplete="current-password">
+        </div>
+      </label>
+      <label class="field" id="field-phone" hidden>
+        <span>เบอร์โทรศัพท์</span>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">📞</span>
+          <input type="tel" id="login-phone" maxlength="10" placeholder="เช่น 0812345678" inputmode="numeric" autocomplete="tel">
+        </div>
+      </label>
+      <label class="field" id="field-age" hidden>
+        <span>อายุ (ปี)</span>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">🎂</span>
+          <input type="number" id="login-age" min="1" max="120" placeholder="เช่น 16" inputmode="numeric">
+        </div>
       </label>
       <p class="form-error" id="login-error" hidden></p>
-      <div class="modal-actions-center login-actions">
+      <div class="login-gate-actions">
         <button class="btn btn-gold" type="submit" id="login-submit">เข้าสู่ระบบ</button>
         <button class="btn btn-outline-gold" type="button" id="login-register">สมัครใช้งานใหม่</button>
       </div>

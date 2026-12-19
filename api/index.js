@@ -47,6 +47,8 @@ async function initDatabase() {
       username TEXT NOT NULL UNIQUE,
       password_hash TEXT NOT NULL,
       salt TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '',
+      age INTEGER,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
@@ -58,12 +60,14 @@ async function initDatabase() {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `).run();
-  await addColumnIfMissing("items", "user_id");
+  await addColumnIfMissing("items", "user_id", "INTEGER");
+  await addColumnIfMissing("users", "phone", "TEXT");
+  await addColumnIfMissing("users", "age", "INTEGER");
 }
 
-async function addColumnIfMissing(table, column) {
+async function addColumnIfMissing(table, column, type) {
   try {
-    await env.DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} INTEGER`).run();
+    await env.DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`).run();
   } catch (error) {
     if (!String(error && error.message).includes("duplicate column")) {
       throw error;
@@ -224,6 +228,16 @@ app.post("/api/auth/register", async (req, res) => {
     res.status(400).json({ error: "รหัสผ่านต้องมีอย่างน้อย 4 ตัว" });
     return;
   }
+  const phone = typeof body.phone === "string" ? body.phone.replace(/[\s-]/g, "") : "";
+  if (!/^\d{9,10}$/.test(phone)) {
+    res.status(400).json({ error: "เบอร์โทรต้องเป็นตัวเลข 9-10 หลัก" });
+    return;
+  }
+  const age = Number(body.age);
+  if (!Number.isInteger(age) || age < 1 || age > 120) {
+    res.status(400).json({ error: "อายุต้องเป็นตัวเลข 1-120" });
+    return;
+  }
   const taken = await env.DB.prepare(
     "SELECT id FROM users WHERE username = ?"
   ).bind(username).first();
@@ -234,8 +248,8 @@ app.post("/api/auth/register", async (req, res) => {
   const salt = hexRandom(16);
   const passwordHash = await hashPassword(password, salt);
   const user = await env.DB.prepare(
-    "INSERT INTO users (username, password_hash, salt) VALUES (?, ?, ?) RETURNING id, username"
-  ).bind(username, passwordHash, salt).first();
+    "INSERT INTO users (username, password_hash, salt, phone, age) VALUES (?, ?, ?, ?, ?) RETURNING id, username"
+  ).bind(username, passwordHash, salt, phone, age).first();
   for (const item of seedItems) {
     await env.DB.prepare(
       "INSERT INTO items (title, detail, category, time, repeat, date, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)"
