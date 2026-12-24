@@ -505,6 +505,86 @@ body {
   margin-bottom: 22px;
 }
 
+.azkar-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.azkar-tab {
+  padding: 11px 30px;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.azkar-tab:hover {
+  transform: translateY(-2px);
+}
+
+.azkar-tab.active {
+  background: var(--gold);
+  color: var(--green-deep);
+}
+
+.azkar-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+}
+
+.azkar-list[hidden] {
+  display: none;
+}
+
+.azkar-card {
+  background: var(--card);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px 30px;
+}
+
+.azkar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.azkar-top h3 {
+  color: var(--green);
+  font-size: 18px;
+}
+
+.azkar-count {
+  background: var(--gold-soft);
+  color: var(--gold-deep);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.azkar-arabic {
+  font-size: 26px;
+  line-height: 2.1;
+  text-align: right;
+}
+
 .halal-card {
   position: relative;
   background: linear-gradient(135deg, #0A6B50, #075B45);

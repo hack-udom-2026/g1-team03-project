@@ -210,6 +210,20 @@ function initScrollEffects() {
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 }
 
+function initAzkarTabs() {
+  const tabs = document.querySelectorAll(".azkar-tab");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", active);
+        document.getElementById("azkar-" + item.dataset.azkar).hidden = !active;
+      });
+    });
+  });
+}
+
 renderTodayDate();
 renderPrayerTimes();
 renderCalendar();
@@ -217,6 +231,7 @@ initCopyButtons();
 initHalalSearch();
 initNavToggle();
 initScrollEffects();
+initAzkarTabs();
 
 const routineCategories = [
   { id: "prayer", icon: "🕌", name: "การละหมาด" },
