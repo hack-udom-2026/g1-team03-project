@@ -585,6 +585,36 @@ body {
   text-align: right;
 }
 
+.dua-gate {
+  background: var(--card);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 46px 34px;
+  text-align: center;
+}
+
+.dua-gate .gate-icon {
+  display: block;
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+
+.dua-gate h3 {
+  color: var(--green);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.dua-gate p {
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 460px;
+  margin: 0 auto 26px;
+}
+
 .halal-card {
   position: relative;
   background: linear-gradient(135deg, #0A6B50, #075B45);
@@ -1306,6 +1336,14 @@ body {
   color: var(--green);
   font-size: 22px;
   margin-bottom: 18px;
+}
+
+.reading-modal {
+  max-width: 880px;
+}
+
+.reading-modal h3 {
+  padding-right: 36px;
 }
 
 .field {

@@ -224,6 +224,30 @@ function initAzkarTabs() {
   });
 }
 
+function initReadingModals() {
+  ["dua", "azkar"].forEach((name) => {
+    const modal = document.getElementById(name + "-modal");
+    document.getElementById("open-" + name).addEventListener("click", () => {
+      modal.hidden = false;
+    });
+    document.getElementById(name + "-modal-close").addEventListener("click", () => {
+      modal.hidden = true;
+    });
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.hidden = true;
+      }
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      ["dua-modal", "azkar-modal"].forEach((id) => {
+        document.getElementById(id).hidden = true;
+      });
+    }
+  });
+}
+
 renderTodayDate();
 renderPrayerTimes();
 renderCalendar();
@@ -232,6 +256,7 @@ initHalalSearch();
 initNavToggle();
 initScrollEffects();
 initAzkarTabs();
+initReadingModals();
 
 const routineCategories = [
   { id: "prayer", icon: "🕌", name: "การละหมาด" },

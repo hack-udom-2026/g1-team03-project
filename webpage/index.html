@@ -119,71 +119,84 @@
         <h2>บทดุอาร์ประจำวัน</h2>
         <p>บทดูอาที่สามารถนำไปใช้ได้ในชีวิตประจำวัน</p>
       </div>
+      <div class="dua-gate reveal">
+        <span class="gate-icon">🤲</span>
+        <h3>บทดุอาร์ประจำวัน</h3>
+        <p>รวมบทดูอา 10 บทที่ใช้ได้ในชีวิตประจำวัน ตั้งแต่ตื่นนอนจนก่อนเข้านอน พร้อมคำอ่านและความหมาย กดปุ่มเพื่อเปิดอ่านทีละบท และคัดลอกนำไปใช้ได้ทันที</p>
+        <button class="btn btn-gold" type="button" id="open-dua">เปิดอ่านบทดูอา 📖</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="dua-modal" hidden>
+    <div class="modal-card reading-modal" role="dialog" aria-modal="true" aria-labelledby="dua-modal-title">
+      <button class="modal-x" id="dua-modal-close" type="button" aria-label="ปิดหน้าต่าง">×</button>
+      <h3 id="dua-modal-title">บทดุอาร์ประจำวัน</h3>
       <div class="dua-grid">
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาก่อนรับประทานอาหาร</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">بسم الله</p>
           <p class="dua-translit">บิสมิลลาฮ์</p>
           <p class="dua-meaning">ด้วยพระนามของอัลลอฮ์ กล่าวก่อนรับประทานอาหาร เพื่อขอพรและขอบคุณต่อพระองค์</p>
           <button class="btn btn-outline-gold" type="button" data-copy="بسم الله">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาเมื่อเริ่มต้นสิ่งดี ๆ</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">رَبِّ زِدْنِي عِلْمًا</p>
           <p class="dua-translit">รับบิ ซิดนี อิลมา</p>
           <p class="dua-meaning">โอ้พระผู้อภิบัลของข้าพเจ้า โปรดทรงเพิ่มความรู้แก่ข้าพเจ้า (อัลกุรอาน 20:114)</p>
           <button class="btn btn-outline-gold" type="button" data-copy="رَبِّ زِدْنِي عِلْمًا">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาเมื่อตื่นนอนตอนเช้า</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</p>
           <p class="dua-translit">อัลฮัมดุลิลลาฮิลละซี อะห์ยานา บาดามา อะมาตานา วะอิลัยฮินนุชูร</p>
           <p class="dua-meaning">การสรรเสริญทั้งหลายเป็นสิทธิของอัลลอฮ์ ผู้ทรงให้ข้าพเจ้ามีชีวิตขึ้นมาอีกครั้ง (หลังจากหลับ) และการฟื้นคืนชีพจะเป็นขึ้นต่อพระองค์ กล่าวเมื่อตื่นนอนเพื่อขอบคุณพระองค์ที่ประทานวันใหม่แก่ข้าพเจ้า</p>
           <button class="btn btn-outline-gold" type="button" data-copy="الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาหลังรับประทานอาหาร</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ</p>
           <p class="dua-translit">อัลฮัมดุลิลลาฮิลละซี อะฏอะมานา วะซะกานา วะญะอะลานา มุสลิมีน</p>
           <p class="dua-meaning">การสรรเสริญทั้งหลายเป็นสิทธิของอัลลอฮ์ ผู้ทรงประทานอาหารและน้ำดื่มแก่ข้าพเจ้า และทรงให้ข้าพเจ้าเป็นมุสลิม กล่าวหลังอาหารเพื่อขอบคุณพระคุณของพระองค์</p>
           <button class="btn btn-outline-gold" type="button" data-copy="الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาเมื่อออกจากบ้าน</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</p>
           <p class="dua-translit">บิสมิลลาฮิ เตาักกัลตุ อะลัลลาฮ์ วะลา เฮาละ วะลา กุววะตะ อิลลา บิลลาฮ์</p>
           <p class="dua-meaning">ด้วยพระนามของอัลลอฮ์ ข้าพเจ้ามอบภาระทั้งประการแด่อัลลอฮ์ ไม่มีการเปลี่ยนแปลงและพลังอำนาจใด ๆ เว้นแต่ด้วยอัลลอฮ์ กล่าวเมื่อออกจากบ้านเพื่อขอความคุ้มครองตลอดทั้งวัน</p>
           <button class="btn btn-outline-gold" type="button" data-copy="بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาเมื่อขึ้นยานพาหนะ</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ</p>
           <p class="dua-translit">ซุบฮานัลละซี ซัคคะระลานา ฮาซา วะมา กุนนาละฮู มุกญินีน</p>
           <p class="dua-meaning">มหาบริสุทธิ์แด่ผู้ทรงทำให้สิ่งนี้อยู่ใต้อำนาจของข้าพเจ้า โดยที่ข้าพเจ้าไม่อาจควบคุมมันได้เอง และแท้จริงข้าพเจ้าจะกลับไปยังพระผู้อภิบัลของข้าพเจ้า กล่าวก่อนออกเดินทางเพื่อขอความปลอดภัย</p>
           <button class="btn btn-outline-gold" type="button" data-copy="سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาเมื่อมีความทุกข์ใจ</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</p>
           <p class="dua-translit">ลาอิลาฮะ อิลลาอันตะ ซุบฮานากะ อินนี กุนตุ มินัซซอลิมีน</p>
           <p class="dua-meaning">ไม่มีพระเจ้าอื่นใดเว้นแต่พระองค์ มหาบริสุทธิ์แด่พระองค์ แท้จริงข้าพเจ้าอยู่ในหมู่ผู้อธรรม (อัลกุรอาน 21:87) บทดูอาของนบี ยูนุส กล่าวเมื่อมีความทุกข์ยากหรือความกังวล</p>
           <button class="btn btn-outline-gold" type="button" data-copy="لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาขอพรให้พ่อแม่</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p>
           <p class="dua-translit">รับบิรเราะห์มุฮูมา กะมา รับบะยานี ซอกีรอ</p>
           <p class="dua-meaning">โอ้พระผู้อภิบัลของข้าพเจ้า ขอพระองค์ทรงเมตตาบิดามารดาของข้าพเจ้า ดังที่ทั้งสองได้เลี้ยงดูข้าพเจ้ามาตั้งแต่ยังเป็นเด็ก (อัลกุรอาน 17:24)</p>
           <button class="btn btn-outline-gold" type="button" data-copy="رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาขอความดีในโลกนี้และโลกหน้า</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
           <p class="dua-translit">รับบะนาอาตินา ฟิดดุนยา ฮะซะนะตัน วะฟิลอาคิระติ ฮะซะنะตัน วะกินา อะซาบันนาร</p>
           <p class="dua-meaning">โอ้พระผู้อภิบัลของข้าพเจ้า ขอพระองค์ประทานความดีงามแก่ข้าพเจ้าในโลกนี้ และความดีงามในปรโลก และขอพระองค์ปกป้องข้าพเจ้าให้พ้นจากการลงโทษแห่งไฟนรก (อัลกุรอาน 2:201)</p>
           <button class="btn btn-outline-gold" type="button" data-copy="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ">คัดลอกบทดุอาร์</button>
         </article>
-        <article class="dua-card reveal">
+        <article class="dua-card">
           <h3>ดูอาก่อนเข้านอน</h3>
           <p class="dua-arabic arabic" lang="ar" dir="rtl">بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</p>
           <p class="dua-translit">บิสมิกะ อัลลอฮุมมะ อะมูตุ วะอะห์ยา</p>
@@ -192,7 +205,7 @@
         </article>
       </div>
     </div>
-  </section>
+  </div>
 
   <section class="section" id="azkar">
     <div class="container">
@@ -201,11 +214,24 @@
         <h2>อัซกัรเช้าเย็น</h2>
         <p>บทระลึกถึงอัลลอฮ์ที่ท่องเป็นประจำในยามเช้าและยามเย็น</p>
       </div>
-      <div class="azkar-tabs reveal">
+      <div class="dua-gate reveal">
+        <span class="gate-icon">🌤️</span>
+        <h3>อัซกัรเช้าเย็น</h3>
+        <p>บทระลึกถึงอัลลอฮ์ประจำวัน แยกเป็นชุดยามเช้า 9 บท และชุดยามเย็น 10 บท พร้อมคำอ่าน ความหมาย และจำนวนครั้งที่ควรอ่าน กดปุ่มเพื่อเปิดอ่าน</p>
+        <button class="btn btn-gold" type="button" id="open-azkar">เปิดอ่านอัซกัรเช้าเย็น 📖</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="azkar-modal" hidden>
+    <div class="modal-card reading-modal" role="dialog" aria-modal="true" aria-labelledby="azkar-modal-title">
+      <button class="modal-x" id="azkar-modal-close" type="button" aria-label="ปิดหน้าต่าง">×</button>
+      <h3 id="azkar-modal-title">อัซกัรเช้าเย็น</h3>
+      <div class="azkar-tabs">
         <button class="azkar-tab active" type="button" id="azkar-tab-morning" data-azkar="morning" aria-controls="azkar-morning" aria-selected="true">☀️ อัซกัรยามเช้า</button>
         <button class="azkar-tab" type="button" id="azkar-tab-evening" data-azkar="evening" aria-controls="azkar-evening" aria-selected="false">🌙 อัซกัรยามเย็น</button>
       </div>
-      <div class="azkar-list reveal" id="azkar-morning" role="tabpanel" aria-labelledby="azkar-tab-morning">
+      <div class="azkar-list" id="azkar-morning" role="tabpanel" aria-labelledby="azkar-tab-morning">
         <article class="azkar-card">
           <div class="azkar-top">
             <h3>1. อายะตุลกุรซี</h3>
@@ -297,7 +323,7 @@
           <button class="btn btn-outline-gold" type="button" data-copy="اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ">คัดลอก</button>
         </article>
       </div>
-      <div class="azkar-list reveal" id="azkar-evening" role="tabpanel" aria-labelledby="azkar-tab-evening" hidden>
+      <div class="azkar-list" id="azkar-evening" role="tabpanel" aria-labelledby="azkar-tab-evening" hidden>
         <article class="azkar-card">
           <div class="azkar-top">
             <h3>1. อายะตุลกุรซี</h3>
@@ -400,7 +426,7 @@
         </article>
       </div>
     </div>
-  </section>
+  </div>
 
   <section class="section" id="routine">
     <div class="container">
